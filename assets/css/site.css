@@ -77,7 +77,14 @@ a[target="_blank"]:has(img), a.btn[target="_blank"] { background-image: none; }
 /* ---------- Header / nav ---------- */
 .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 48px; }
 .site-header .logo img { height: 40px; width: auto; }
-.nav { display: flex; flex-wrap: wrap; gap: 12px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 36px; }
+/* Header links: plain text, no box. Thin underline draws in on hover. */
+.nav .btn {
+  border: 0; background-color: transparent; padding: 12px 0; font-size: 15px; color: var(--ink);
+  background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
+  background-position: 0 calc(100% - 8px); background-size: 0 1px; transition: background-size .35s ease;
+}
+.nav .btn:hover, .nav .btn:focus-visible { background-color: transparent; color: var(--ink); border: 0; background-size: 100% 1px; }
 
 /* ---------- Buttons, pills, tags ---------- */
 .btn {
